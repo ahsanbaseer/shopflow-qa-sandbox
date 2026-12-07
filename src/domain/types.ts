@@ -1,0 +1,11 @@
+export const categories=['Electronics','Home','Office','Lifestyle'] as const;
+export type Category=typeof categories[number];
+export type Role='customer'|'admin';
+export type Product={id:string;name:string;description:string;price:number;category:Category;stock:number;available:boolean;rating:number;icon:string};
+export type Cart=Record<string,number>;
+export type Status='Pending'|'Processing'|'Shipped'|'Delivered'|'Cancelled';
+export type Line={product:Product;quantity:number};
+export type Totals={subtotal:number;discount:number;shipping:number;tax:number;total:number};
+export type Address={first:string;last:string;email:string;address:string;city:string;postal:string};
+export type Order={id:string;owner:string;status:Status;lines:Line[];totals:Totals;address:Address;code:string;created:string};
+export type State={products:Product[];cart:Cart;orders:Order[];code:string};

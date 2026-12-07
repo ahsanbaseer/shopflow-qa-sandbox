@@ -1,0 +1,9 @@
+# Business rules
+
+Prices are integer cents. Subtotal = sum(unit cents × integer quantity). Discount rounds to nearest cent; SAVE10 gives 10% when subtotal >= 5000; WELCOME20 gives 20% when subtotal >= 10000. EXPIRED25 always fails; all unknown codes fail. Codes are case-insensitive after trimming; new valid code replaces previous. If a cart change invalidates the code, checkout is blocked until removed/replaced. Shipping is 500 cents for a positive discounted subtotal below 10000, free at or above 10000, zero for empty cart. Tax = round(discounted merchandise subtotal × 5/100). Total = subtotal − discount + shipping + tax.
+
+Cart quantities are positive integers, capped at min(5, available stock). Cart does not reserve stock; placement revalidates and decrements stock once, records immutable product and price snapshots, clears cart and discount. Pending cancellation restores quantities once. Admin cannot delete products referenced by pending orders. Admin stock edits are absolute current on-hand quantities.
+
+Transitions: Pending → Processing or Cancelled; Processing → Shipped; Shipped → Delivered. Delivered and Cancelled terminal. Customers may only cancel their own Pending orders. Admin can advance/cancel according to transitions. Order IDs cannot be reused. Customer routes are role-gated and filter owner; admin routes require admin. These are browser simulations, not real security. Guests may browse and build carts but must sign in as customer to place orders. Admin cannot add products to cart. Shared demo state persists across logouts; logout clears auth only.
+
+Seed: p1 Orbit Headphones $59 stock 10; p2 Pulse Speaker $45 stock 8; p3 Nova Charger $25 stock 0; p4 Cloud Lamp $35 stock 12; p5 Terra Mug $15 stock 20; p6 Linen Throw $50 stock 6; p7 Focus Notebook $10 stock 30; p8 Studio Stand $40 stock 9; p9 Precision Pen $5 stock 15; p10 Trail Bottle $20 stock 11; p11 Metro Backpack $65 stock 5; p12 Daybreak Tote $12 stock 4.
